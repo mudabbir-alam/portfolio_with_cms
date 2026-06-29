@@ -16,7 +16,7 @@ function Hero() {
                 <img
                     src={"/images/hero.png"}
                     alt="Hero Image"
-                    className="w-full h-full object-cover absolute z-0"
+                    className="w-full h-full aspect-square object-cover absolute z-0"
                 />
                 <div className="overlay absolute inset-0 z-10 bg-slate-900/50 backdrop-blur-sm"></div>
             </div>

@@ -55,7 +55,7 @@ function EditProjectForm({ project, onCloseEditForm, onConfirm }) {
         <h3 className="font-heading text-3xl mb-8">Edit Project</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex flex-col">
-            <label htmlFor="project-title" className="ml-1 mb-2 text-slate-600">
+            <label htmlFor="project-title" className="ml-1 mb-2 grow text-slate-600">
               Project Title
             </label>
             <input
@@ -68,7 +68,7 @@ function EditProjectForm({ project, onCloseEditForm, onConfirm }) {
             />
           </div>
           <div className="flex flex-col">
-            <label htmlFor="project-tags" className="ml-1 mb-2 text-slate-600">
+            <label htmlFor="project-tags" className="ml-1 mb-2 grow text-slate-600">
               Tags (Separated by Comma)
             </label>
             <input
@@ -82,7 +82,7 @@ function EditProjectForm({ project, onCloseEditForm, onConfirm }) {
           </div>
           <div className="flex flex-col md:col-span-2 mb-6">
             <label htmlFor="project-title" className="ml-1 mb-2 text-slate-600">
-              Project Title
+              Project Description
             </label>
             <textarea
               name="project-desc"
