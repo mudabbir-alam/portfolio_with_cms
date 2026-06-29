@@ -39,13 +39,13 @@ A modern, responsive portfolio website with a secure admin panel to manage proje
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/your-repository.git
+git clone https://github.com/mudabbir-alam/portfolio_with_cms.git
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd your-repository
+cd portfolio_with_cms
 ```
 
 Install dependencies:
