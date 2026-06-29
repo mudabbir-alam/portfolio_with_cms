@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+html * {
+    @apply transition-all duration-300 ease-in-out;
+}
+
+body {
+    @apply font-body text-primary bg-background;
+}
+
+:root {
+    --background: #F9FAFB;
+    --primary: #0b0063;
+    --secondary: #e4572e;
+    --heading: "Bree Serif", Times, serif;
+    --body: "Andika", Arial, sans-serif;
+}
+
+.inactive-nav {
+    border-bottom: 3px solid transparent;
+}
+
+.active-nav {
+    border-bottom: 3px solid var(--secondary);
+    font-weight: 600;
+}
+
+.button-lg {
+    @apply text-lg py-4 px-8 rounded-2xl shadow;
+}
+
+.button-md {
+  @apply py-3 px-6 rounded-xl shadow
+}
+
+.button-sm {
+  @apply px-4 py-2 rounded-xl shadow;
+}
+
+.heading {
+  @apply font-heading text-5xl
+}
+
+.admin-navlink-inactive {
+    @apply px-6 py-4 hover:bg-primary/5 border-transparent border-r-5 flex items-center gap-3;
+}
+
+.admin-navlink-active {
+    @apply px-6 py-4 hover:bg-primary/5 border-secondary border-r-5 flex items-center gap-3 bg-primary/10 font-bold;
+}
+
+#admin-profile-inputs div {
+    @apply flex flex-col gap-1
+}
+
+#admin-profile-inputs div input {
+    @apply outline-secondary p-3 border border-primary rounded-lg
+}
+
+
+@theme inline {
+    --color-primary: var(--primary);
+    --color-background: var(--background);
+    --color-secondary: var(--secondary);
+    --font-heading: var(--heading);
+    --font-body: var(--body);
+}
+
+@font-face {
+    font-family: "Bree Serif";
+    src: url("./assets/fonts/BreeSerif.ttf");
+}
+
+@font-face {
+    font-family: "Andika";
+    src: url("./assets/fonts/Andika.ttf");
+}
