@@ -18,6 +18,10 @@ function AdminProfile() {
 
   const [isSaving, setIsSaving] = useState(false);
 
+  async function setProfilePhotoURL(url) {
+    setProfileInfo(p => ({...p, profilePhotoURL: url}))
+  }
+
   async function updateProfile() {
     try {
       requireInternet();
@@ -147,6 +151,7 @@ function AdminProfile() {
         <AdminProfilePicture
           name={profileInfo.name}
           imageURL={profileInfo.profilePhotoURL}
+          setProfilePhotoURL={setProfilePhotoURL}
         />
         <AdminResume />
       </div>

@@ -3,7 +3,7 @@ import { setProfile } from "../admin/services/personal-info";
 import { requireInternet } from "../admin/services/noInternetError";
 import toast from "react-hot-toast";
 
-function AdminProfilePicture({ name, imageURL }) {
+function AdminProfilePicture({ name, imageURL, setProfilePhotoURL }) {
   const [image, setImage] = useState(imageURL);
 
   useEffect(() => {
@@ -34,6 +34,8 @@ function AdminProfilePicture({ name, imageURL }) {
       await setProfile({ profilePhotoURL: uploadedImageURL });
 
       setImage(uploadedImageURL);
+
+      setProfilePhotoURL(uploadedImageURL);
 
       toast.success("Profile Photo Updated");
     } catch (error) {
