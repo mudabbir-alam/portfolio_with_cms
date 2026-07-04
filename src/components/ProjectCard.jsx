@@ -13,7 +13,7 @@ function ProjectCard({ title = "", tags = [], desc = "", image = "", liveDemoURL
             <div className="px-6 py-10 flex flex-col grow">
                 <h3 className="font-heading text-2xl">{title}</h3>
                 <div className="flex gap-2 mt-4">
-                    {tags.map((tag, i) => (
+                    {tags.slice(0,3).map((tag, i) => (
                         <span
                             key={i}
                             className="text-xs px-2 py-1 rounded text-secondary bg-primary/10"

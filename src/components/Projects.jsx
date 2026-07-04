@@ -5,11 +5,17 @@ import { getProjects } from "../admin/services/projectsService";
 
 function Projects() {
   const [projects, setProjects] = useState([]);
+  const [showButton, setShowButton] = useState(false);
   const [isAllProjects, setIsAllProjects] = useState(false);
   const loadProjects = async () => {
-    setProjects((await getProjects()).slice(0, 2));
+    const allProjects = await getProjects();
+    setProjects(allProjects.slice(0, 3));
     setIsAllProjects(false);
+    if (allProjects.length > 3) {
+      setShowButton(true);
+    }
   };
+
   useEffect(() => {
     loadProjects();
   }, []);
@@ -43,16 +49,20 @@ function Projects() {
           />
         ))}
       </div>
-      <Button
-        onClick={loadAllProjects}
-        label="Show All"
-        className={`${isAllProjects ? "hidden" : "flex"} button-lg bg-secondary text-white mx-auto block mt-12 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-black/80`}
-      />
-      <Button
-        onClick={loadProjects}
-        label="Show Less"
-        className={`${isAllProjects ? "flex" : "hidden"} button-lg bg-secondary text-white mx-auto block mt-12 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-black/80`}
-      />
+      {showButton && (
+        <>
+          <Button
+            onClick={loadAllProjects}
+            label="Show All"
+            className={`${isAllProjects ? "hidden" : "flex"} button-lg bg-secondary text-white mx-auto block mt-12 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-black/80`}
+          />
+          <Button
+            onClick={loadProjects}
+            label="Show Less"
+            className={`${isAllProjects ? "flex" : "hidden"} button-lg bg-secondary text-white mx-auto block mt-12 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-black/80`}
+          />
+        </>
+      )}
     </section>
   );
 }

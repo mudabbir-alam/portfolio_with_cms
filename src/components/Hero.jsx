@@ -51,7 +51,7 @@ function Hero() {
                     <img
                         src={profilePhoto}
                         alt="Profile Picture"
-                        className="text-white w-9/10 lg:w-4/5 rounded-2xl z-10"
+                        className="text-white w-9/10 aspect-square lg:w-4/5 rounded-2xl z-10"
                     />
                 </div>
             </div>

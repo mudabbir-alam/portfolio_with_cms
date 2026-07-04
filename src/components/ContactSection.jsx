@@ -95,7 +95,7 @@ function ContactSection() {
           onSubmit={sendMessage}
           className="bg-white rounded-2xl p-4 md:p-12 space-y-6 shadow-2xl h-fit"
         >
-          <div className="grid md:grid-cols-2 gap-x-4">
+          <div className="grid md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-2">
               <label htmlFor="name" className="ml-1 font-bold">
                 Full Name
