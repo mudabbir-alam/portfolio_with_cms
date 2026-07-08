@@ -24,8 +24,8 @@ function ProjectCard({ title = "", tags = [], desc = "", image = "", liveDemoURL
                 </div>
                 <p className="my-4">{desc}</p>
                 <div className="flex gap-4 mt-auto">
-                    <Button isDisabled={!liveDemoURL} href={liveDemoURL} label="Live Demo" className="button-md text-white bg-primary"/>
-                    <Button isDisabled={!sourceURL} href={sourceURL} label="Source" className="button-md bg-background text-primary"/>
+                    <Button isDisabled={!liveDemoURL} href={liveDemoURL} target="_blank" label="Live Demo" className="button-md text-white bg-primary"/>
+                    <Button isDisabled={!sourceURL} href={sourceURL} target="_blank" label="Source" className="button-md bg-background text-primary"/>
                 </div>
             </div>
         </div>

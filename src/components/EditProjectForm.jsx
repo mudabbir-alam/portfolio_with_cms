@@ -6,11 +6,13 @@ import { requireInternet } from "../admin/services/noInternetError";
 import toast from "react-hot-toast";
 
 function EditProjectForm({ project, onCloseEditForm, onConfirm }) {
-  const { id, title, desc, thumbnailURL, tags } = project;
+  const { id, title, desc, thumbnailURL, tags, liveDemoURL, sourceURL } = project;
   const [projectTitle, setProjectTitle] = useState(title);
   const [projectDesc, setProjectDesc] = useState(desc);
   const [projectTags, setProjectTags] = useState(tags.join());
   const [projectThumbnailURL, setProjectThumbnailURL] = useState(thumbnailURL);
+  const [projectSourceURL, setProjectSourceURL] = useState(sourceURL);
+  const [projectLiveDemoURL, setProjectLiveDemoURL] = useState(liveDemoURL);
   const [isSaving, setIsSaving] = useState(false);
 
   async function handleSubmit(e) {
@@ -21,7 +23,9 @@ function EditProjectForm({ project, onCloseEditForm, onConfirm }) {
         title: projectTitle,
         desc: projectDesc,
         thumbnailURL: projectThumbnailURL,
-        tags: projectTags.split(",")
+        tags: projectTags.split(","),
+        sourceURL: projectSourceURL,
+        liveDemoURL: projectLiveDemoURL
     }
 
     try {
@@ -80,7 +84,7 @@ function EditProjectForm({ project, onCloseEditForm, onConfirm }) {
               className="p-2 border border-slate-300 rounded-lg outline-secondary"
             />
           </div>
-          <div className="flex flex-col md:col-span-2 mb-6">
+          <div className="flex flex-col md:col-span-2">
             <label htmlFor="project-title" className="ml-1 mb-2 text-slate-600">
               Project Description
             </label>
@@ -92,6 +96,32 @@ function EditProjectForm({ project, onCloseEditForm, onConfirm }) {
               className="p-2 border border-slate-300 rounded-lg outline-secondary resize-none"
               rows="3"
             ></textarea>
+          </div>
+          <div className="flex flex-col">
+            <label htmlFor="source-url" className="ml-1 mb-2 grow text-slate-600">
+              Source URL
+            </label>
+            <input
+              type="text"
+              name="source-url"
+              id="source-url"
+              value={projectSourceURL}
+              onChange={(e) => setProjectSourceURL(e.target.value)}
+              className="p-2 border border-slate-300 rounded-lg outline-secondary"
+            />
+          </div>
+          <div className="flex flex-col">
+            <label htmlFor="demo-url" className="ml-1 mb-2 grow text-slate-600">
+              Demo URL
+            </label>
+            <input
+              type="text"
+              name="demo-url"
+              id="demo-url"
+              value={projectLiveDemoURL}
+              onChange={(e) => setProjectLiveDemoURL(e.target.value)}
+              className="p-2 border border-slate-300 rounded-lg outline-secondary"
+            />
           </div>
           <Button
             isDisabled={isSaving}
